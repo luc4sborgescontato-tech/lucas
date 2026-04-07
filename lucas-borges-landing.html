@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Borges — Marketing Imobiliário Brasília</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or: #FF5200;
+  --or2: #FF7A3D;
+  --bl: #08245B;
+  --bl2: #0E3A90;
+  --wh: #FFFFFF;
+  --of: #F7F6F3;
+  --g1: #F0EFEb;
+  --g2: #D8D7D2;
+  --g3: #9A9893;
+  --g4: #4A4946;
+  --dk: #0C0C0B;
+  --r: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--wh);color:var(--dk);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+
+/* ═══ UTILITY ═══ */
+.container{max-width:1160px;margin:0 auto;padding:0 5%}
+.tag{display:inline-flex;align-items:center;gap:.45rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .85rem;border-radius:100px}
+.tag-or{background:#FFF0E8;color:var(--or)}
+.tag-wh{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15)}
+.tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;padding:.9rem 1.9rem;border-radius:var(--r);transition:all .22s;cursor:pointer;border:none}
+.btn-or{background:var(--or);color:#fff}
+.btn-or:hover{background:var(--or2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,82,0,.35)}
+.btn-bl{background:var(--bl);color:#fff}
+.btn-bl:hover{background:var(--bl2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--bl);border:2px solid var(--bl)}
+.btn-ghost:hover{background:var(--bl);color:#fff}
+.btn-wh{background:#fff;color:var(--bl)}
+.btn-wh:hover{background:#F0EFEb;transform:translateY(-2px)}
+.btn-wa{background:#25D366;color:#fff}
+.btn-wa:hover{background:#1EB856;transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.3)}
+.btn-lg{font-size:1.05rem;padding:1.05rem 2.2rem}
+.btn svg{width:19px;height:19px;flex-shrink:0}
+
+/* ═══ NAV ═══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:900;transition:all .3s}
+#nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--g1)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5%;max-width:none}
+.nav-brand{display:flex;flex-direction:column;gap:0}
+.nav-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;color:var(--bl);line-height:1;transition:color .3s}
+.nav-brand-name b{color:var(--or)}
+.nav-brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g3);margin-top:1px;transition:color .3s}
+#nav:not(.scrolled) .nav-brand-name{color:#fff}
+#nav:not(.scrolled) .nav-brand-name b{color:var(--or2)}
+#nav:not(.scrolled) .nav-brand-sub{color:rgba(255,255,255,.5)}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--g4);transition:color .2s}
+.nav-links a:hover{color:var(--or)}
+#nav:not(.scrolled) .nav-links a{color:rgba(255,255,255,.7)}
+#nav:not(.scrolled) .nav-links a:hover{color:#fff}
+.nav-cta-wrap{display:flex;align-items:center;gap:.75rem}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+/* Left: white panel */
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:10rem 5% 5rem 6%;position:relative;z-index:2;background:var(--wh)}
+.hero-left::after{content:'';position:absolute;top:0;right:-1px;width:80px;height:100%;background:var(--wh);clip-path:polygon(0 0,0 100%,100% 100%);z-index:1}
+.hero-eyebrow{margin-bottom:1.6rem;animation:up .7s .1s both}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.8rem,7vw,6rem);line-height:.95;letter-spacing:.01em;color:var(--bl);margin-bottom:1.5rem;animation:up .7s .18s both}
+.hero-h1 .or{color:var(--or)}
+.hero-h1 .block{display:block}
+.hero-desc{font-size:1.05rem;font-weight:300;color:var(--g4);line-height:1.75;max-width:480px;margin-bottom:2.4rem;animation:up .7s .26s both}
+.hero-desc strong{font-weight:600;color:var(--dk)}
+.hero-actions{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:3.2rem;animation:up .7s .34s both}
+.hero-kpis{display:flex;gap:2.4rem;padding-top:2.2rem;border-top:1px solid var(--g1);animation:up .7s .42s both}
+.kpi-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--bl);letter-spacing:.02em;line-height:1}
+.kpi-lbl{font-size:.72rem;font-weight:500;color:var(--g3);margin-top:.15rem;letter-spacing:.02em}
+
+/* Right: blue panel with photo */
+.hero-right{background:var(--bl);position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero-right-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--bl) 40%,var(--bl2) 100%)}
+/* Geometric accent */
+.hero-right-bg::before{content:'';position:absolute;top:-10%;right:-10%;width:340px;height:340px;border-radius:50%;border:60px solid rgba(255,255,255,.04)}
+.hero-right-bg::after{content:'';position:absolute;bottom:30%;left:-60px;width:180px;height:180px;border-radius:50%;border:40px solid rgba(255,82,0,.1)}
+.hero-photo-frame{position:relative;z-index:2;width:78%;max-width:400px;margin:0 auto;height:90vh;max-height:720px;overflow:hidden}
+.hero-photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;mask-image:linear-gradient(to bottom,transparent 0%,black 12%,black 85%,transparent 100%)}
+/* Floating cards */
+.hero-fc{position:absolute;z-index:3;background:rgba(255,255,255,.97);border-radius:10px;padding:.85rem 1.15rem;backdrop-filter:blur(8px)}
+.hero-fc-1{left:-2.5rem;bottom:18%;border-left:3px solid var(--or);box-shadow:0 16px 48px rgba(8,36,91,.22);animation:fc1 5s ease-in-out infinite}
+.hero-fc-2{right:0;top:22%;border-left:3px solid var(--bl2);box-shadow:0 16px 48px rgba(8,36,91,.22);animation:fc2 5s 1.5s ease-in-out infinite}
+.fc-num{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--bl);line-height:1}
+.fc-lbl{font-size:.68rem;font-weight:500;color:var(--g3);white-space:nowrap}
+.fc-dot{width:8px;height:8px;border-radius:50%;background:var(--or);display:inline-block;margin-right:.35rem;animation:blink 2s ease-in-out infinite}
+@keyframes fc1{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fc2{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ LOGOS STRIP ═══ */
+.strip{background:var(--g1);padding:1.6rem 5%;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2)}
+.strip-inner{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
+.strip-lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-right:1rem;white-space:nowrap}
+.strip-pill{background:var(--wh);border:1px solid var(--g2);border-radius:100px;padding:.45rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:600;color:var(--bl);white-space:nowrap}
+
+/* ═══ SECTION BASE ═══ */
+.sec{padding:6.5rem 5%}
+.sec-or{background:var(--or)}
+.sec-bl{background:var(--bl)}
+.sec-of{background:var(--of)}
+.sec-wh{background:var(--wh)}
+.sec-dk{background:var(--dk)}
+
+.sh{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,3.4rem);letter-spacing:.02em;line-height:1;color:var(--bl);margin-bottom:1rem}
+.sh .or{color:var(--or)}
+.sh-wh{color:#fff}
+.sh-wh .or{color:var(--or2)}
+.sdesc{font-size:1rem;font-weight:300;color:var(--g4);line-height:1.75;max-width:520px}
+.sdesc-wh{color:rgba(255,255,255,.6)}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:5fr 6fr;gap:6rem;align-items:center;max-width:1160px;margin:0 auto}
+.about-photo-col{position:relative}
+.about-photo-wrap{border-radius:16px;overflow:hidden;height:560px;position:relative}
+.about-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.about-photo-wrap::after{content:'';position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.badge-or{position:absolute;bottom:-1.2rem;right:-1.2rem;background:var(--or);color:#fff;padding:1.2rem 1.6rem;border-radius:12px;font-family:'Bebas Neue',sans-serif;text-align:center;box-shadow:0 12px 36px rgba(255,82,0,.35);z-index:2}
+.badge-or-num{font-size:2.4rem;line-height:1;display:block;letter-spacing:.02em}
+.badge-or-txt{font-size:.65rem;letter-spacing:.1em;opacity:.9;font-family:'DM Sans',sans-serif;font-weight:700;text-transform:uppercase}
+.badge-bl{position:absolute;top:1.5rem;left:-1.2rem;background:var(--bl);color:#fff;padding:.7rem 1rem;border-radius:8px;z-index:2;box-shadow:0 8px 24px rgba(8,36,91,.3)}
+.badge-bl-t{font-size:.82rem;font-weight:700}
+.badge-bl-s{font-size:.65rem;opacity:.65;margin-top:2px}
+.about-text{display:flex;flex-direction:column;gap:1.6rem}
+.about-text p{font-size:1rem;font-weight:300;color:var(--g4);line-height:1.8}
+.about-text p strong{font-weight:600;color:var(--dk)}
+.checklist{display:flex;flex-direction:column;gap:.65rem;list-style:none}
+.checklist li{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:var(--g4);line-height:1.55}
+.check-icon{width:22px;height:22px;border-radius:6px;background:var(--or);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.check-icon svg{stroke:#fff;fill:none;stroke-width:2.5;width:12px;height:12px;stroke-linecap:round;stroke-linejoin:round}
+.check-text strong{font-weight:600;color:var(--dk);display:block;font-size:.88rem}
+.check-text span{font-size:.78rem;color:var(--g3)}
+
+/* ═══ SERVICES ═══ */
+.srv-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;max-width:1160px;margin-left:auto;margin-right:auto}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;max-width:1160px;margin:0 auto;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+.srv-card{background:rgba(255,255,255,.05);padding:2.4rem 2rem;transition:background .25s;position:relative;overflow:hidden;cursor:default}
+.srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.srv-card:hover{background:rgba(255,255,255,.09)}
+.srv-card:hover::before{transform:scaleX(1)}
+.srv-icon{width:48px;height:48px;border-radius:10px;background:rgba(255,82,0,.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem}
+.srv-icon svg{stroke:var(--or2);fill:none;stroke-width:1.8;width:22px;height:22px;stroke-linecap:round;stroke-linejoin:round}
+.srv-tag{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-bottom:.6rem;display:block}
+.srv-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.03em;color:#fff;margin-bottom:.75rem;line-height:1}
+.srv-desc{font-size:.83rem;color:rgba(255,255,255,.5);line-height:1.7}
+.srv-list{list-style:none;margin-top:.9rem;display:flex;flex-direction:column;gap:.35rem}
+.srv-list li{font-size:.76rem;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:.45rem}
+.srv-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--or);flex-shrink:0}
+
+/* ═══ PORTFOLIO VIDEO 9:16 ═══ */
+.portfolio-wrap{max-width:1160px;margin:0 auto}
+.portfolio-cols{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.video-916{position:relative;aspect-ratio:9/16;max-width:380px;border-radius:20px;overflow:hidden;border:3px solid var(--g2);box-shadow:0 32px 80px rgba(0,0,0,.12)}
+.video-916 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:17px}
+.video-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.vtag{background:var(--g1);color:var(--bl2);font-size:.72rem;font-weight:600;padding:.3rem .75rem;border-radius:100px;border:1px solid var(--g2)}
+.portfolio-text{display:flex;flex-direction:column;gap:2rem}
+.portfolio-quote{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:.02em;color:var(--bl);line-height:1.05}
+.portfolio-quote .or{color:var(--or)}
+.pf-items{display:flex;flex-direction:column;gap:.75rem}
+.pf-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--of);border-radius:var(--r);border:1px solid var(--g2)}
+.pf-item-icon{width:40px;height:40px;border-radius:8px;background:var(--bl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pf-item-icon svg{stroke:#fff;fill:none;stroke-width:2;width:18px;height:18px;stroke-linecap:round;stroke-linejoin:round}
+.pf-item-title{font-weight:600;font-size:.88rem;color:var(--dk)}
+.pf-item-desc{font-size:.76rem;color:var(--g3);margin-top:.1rem}
+
+/* ═══ PROCESS ═══ */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:4rem;max-width:1160px;margin-left:auto;margin-right:auto}
+.proc-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:2rem 1.6rem;position:relative;overflow:hidden;transition:all .25s}
+.proc-step:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.proc-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(255,255,255,.06);position:absolute;top:.5rem;right:1rem;line-height:1;pointer-events:none}
+.proc-dot{width:42px;height:42px;border-radius:10px;background:var(--or);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.proc-dot svg{stroke:#fff;fill:none;stroke-width:2;width:20px;height:20px;stroke-linecap:round;stroke-linejoin:round}
+.proc-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.03em;color:#fff;margin-bottom:.5rem}
+.proc-desc{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.65}
+
+/* ═══ RESULTS ═══ */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem;max-width:1160px;margin-left:auto;margin-right:auto}
+.res-card{background:var(--wh);border:1px solid var(--g2);border-radius:14px;padding:2rem;text-align:center;position:relative;overflow:hidden;transition:all .2s}
+.res-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(8,36,91,.1)}
+.res-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--or)}
+.res-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--bl);line-height:1;letter-spacing:.02em}
+.res-num .hl{color:var(--or)}
+.res-title{font-size:.82rem;font-weight:600;color:var(--dk);margin:.4rem 0}
+.res-desc{font-size:.74rem;color:var(--g3);line-height:1.5}
+
+/* ═══ SOCIAL MEDIA — editorial blue ═══ */
+.social-sec{background:var(--bl);padding:7rem 5%}
+.social-inner{max-width:1000px;margin:0 auto}
+.social-top{margin-bottom:3.5rem}
+.social-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,6vw,5rem);letter-spacing:.01em;color:#fff;line-height:.95;margin-bottom:1.25rem}
+.social-h .or{color:var(--or2)}
+.social-desc{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;max-width:580px}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:3rem}
+.social-item{display:flex;align-items:flex-start;gap:1rem;padding:1.35rem 1.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;transition:all .22s}
+.social-item:hover{background:rgba(255,255,255,.09);border-color:rgba(255,82,0,.35)}
+.social-dot{width:9px;height:9px;border-radius:50%;background:var(--or);flex-shrink:0;margin-top:5px}
+.social-text{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.55}
+
+/* ═══ AUDIENCE ═══ */
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;max-width:1160px;margin-left:auto;margin-right:auto}
+.aud-card{background:var(--wh);border:1px solid var(--g2);border-radius:14px;padding:2.5rem 2rem;transition:all .22s;position:relative;overflow:hidden}
+.aud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bl);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.aud-card:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 16px 48px rgba(255,82,0,.08)}
+.aud-card:hover::before{transform:scaleX(1);background:var(--or)}
+.aud-icon{width:56px;height:56px;border-radius:12px;background:var(--bl);display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem}
+.aud-icon svg{stroke:#fff;fill:none;stroke-width:1.8;width:26px;height:26px;stroke-linecap:round;stroke-linejoin:round}
+.aud-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.03em;color:var(--bl);margin-bottom:.65rem}
+.aud-desc{font-size:.85rem;color:var(--g4);line-height:1.7;margin-bottom:1.2rem}
+.aud-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.aud-tag{background:var(--g1);color:var(--bl2);font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:.25rem .65rem;border-radius:100px;border:1px solid var(--g2)}
+
+/* ═══ DEPOIMENTOS 9:16 ═══ */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;max-width:1160px;margin-left:auto;margin-right:auto}
+.dep-wrap{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:2px solid var(--g2);box-shadow:0 16px 48px rgba(0,0,0,.09)}
+.dep-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dep-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(160deg,var(--bl) 0%,var(--bl2) 100%)}
+.dep-play-btn{width:58px;height:58px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,82,0,.4)}
+.dep-play-btn svg{fill:#fff;width:22px;height:22px;margin-left:4px}
+.dep-ph-lbl{color:rgba(255,255,255,.5);font-size:.78rem;text-align:center;padding:0 1.5rem}
+.dep-footer{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1rem .9rem;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 100%)}
+.dep-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.04em;color:#fff}
+.dep-role{font-size:.68rem;color:rgba(255,255,255,.55);margin-top:2px}
+
+/* ═══ CTA FINAL ═══ */
+.cta-final{background:var(--or);padding:7rem 5%;position:relative;overflow:hidden}
+.cta-final::before{content:'LUCAS\ABORGES';font-family:'Bebas Neue',sans-serif;font-size:20vw;color:rgba(0,0,0,.06);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;line-height:1}
+.cta-inner{position:relative;z-index:1;max-width:800px;margin:0 auto;text-align:center}
+.cta-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,0,0,.12);color:rgba(255,255,255,.9);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.38rem .9rem;border-radius:100px;margin-bottom:1.8rem}
+.cta-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);letter-spacing:.01em;color:#fff;line-height:.95;margin-bottom:1.5rem}
+.cta-h .dk{color:rgba(0,0,0,.5)}
+.cta-p{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.85);line-height:1.75;max-width:560px;margin:0 auto 2.8rem}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.cta-note{font-size:.78rem;color:rgba(255,255,255,.6)}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--dk);padding:2.8rem 5%}
+.footer-inner{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.footer-brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.05em;color:#fff}
+.footer-brand-name b{color:var(--or)}
+.footer-brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:2px}
+.footer-info{font-size:.78rem;color:rgba(255,255,255,.35);text-align:right;line-height:1.8}
+.footer-info a{color:var(--or2)}
+.footer-sep{width:1px;height:40px;background:rgba(255,255,255,.08)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:8rem 5% 4rem;order:1}
+  .hero-left::after{display:none}
+  .hero-right{order:2;min-height:55vw;max-height:380px}
+  .hero-photo-frame{height:100%;max-height:none;width:60%}
+  .hero-fc-1{left:0;bottom:1rem}
+  .hero-fc-2{right:.5rem;top:1rem}
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-photo-wrap{height:360px}
+  .srv-grid{grid-template-columns:1fr}
+  .srv-header{flex-direction:column;align-items:flex-start;gap:1.5rem}
+  .portfolio-cols{grid-template-columns:1fr;gap:2.5rem}
+  .video-916{max-width:280px}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .social-grid{grid-template-columns:1fr}
+  .aud-grid{grid-template-columns:1fr}
+  .dep-grid{grid-template-columns:1fr;max-width:320px}
+  .footer-inner{flex-direction:column;gap:1.2rem;text-align:center}
+  .footer-info{text-align:center}
+  .footer-sep{display:none}
+}
+@media(max-width:600px){
+  .hero-actions,.cta-btns{flex-direction:column;align-items:stretch}
+  .btn-lg{justify-content:center}
+  .hero-kpis{gap:1.5rem;flex-wrap:wrap}
+  .process-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <span class="nav-brand-name">LUCAS<b>.</b>BORGES</span>
+      <span class="nav-brand-sub">Marketing Imobiliário</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#para-quem">Para quem</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+agendar+uma+reuni%C3%A3o+gratuita!" class="btn btn-or" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agendar reunião
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow"><span class="tag tag-or">Brasília · Especialista Imobiliário</span></div>
+    <h1 class="hero-h1">
+      <span class="block">SEU IMÓVEL</span>
+      <span class="block">VENDIDO COM</span>
+      <span class="block or">ESTRATÉGIA.</span>
+    </h1>
+    <p class="hero-desc">
+      Tráfego pago, vídeos imobiliários e social media para <strong>corretores, imobiliárias e construtoras</strong> que querem leads reais — não apenas curtidas.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+agendar+uma+reuni%C3%A3o+gratuita!" class="btn btn-or btn-lg" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agendar reunião gratuita
+      </a>
+      <a href="#portfolio" class="btn btn-ghost btn-lg">Ver portfólio</a>
+    </div>
+    <div class="hero-kpis">
+      <div><div class="kpi-num">+150</div><div class="kpi-lbl">Campanhas gerenciadas</div></div>
+      <div><div class="kpi-num">R$18</div><div class="kpi-lbl">CPL médio por lead</div></div>
+      <div><div class="kpi-num">3 anos</div><div class="kpi-lbl">No mercado imobiliário</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-photo-frame">
+      <img src="foto.jpeg" alt="Lucas Borges — Marketing Imobiliário Brasília">
+    </div>
+    <div class="hero-fc hero-fc-1">
+      <div class="fc-num">R$ 18</div>
+      <div class="fc-lbl"><span class="fc-dot"></span>Custo por lead médio</div>
+    </div>
+    <div class="hero-fc hero-fc-2">
+      <div class="fc-num">+150</div>
+      <div class="fc-lbl"><span class="fc-dot"></span>Campanhas ativas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ STRIP ══════════ -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-lbl">Atendo</span>
+    <span class="strip-pill">Corretores</span>
+    <span class="strip-pill">Imobiliárias</span>
+    <span class="strip-pill">Construtoras</span>
+    <span class="strip-pill">Alto Padrão</span>
+    <span class="strip-pill">Galpões</span>
+    <span class="strip-pill">Edifícios Comerciais</span>
+  </div>
+</div>
+
+<!-- ══════════ SOBRE ══════════ -->
+<section class="sec sec-of" id="sobre">
+  <div class="about-grid">
+    <div class="about-photo-col">
+      <div class="about-photo-wrap">
+        <img src="foto.jpeg" alt="Lucas Borges">
+      </div>
+      <div class="badge-or">
+        <span class="badge-or-num">+3</span>
+        <span class="badge-or-txt">anos no mercado</span>
+      </div>
+      <div class="badge-bl">
+        <div class="badge-bl-t">Meta & Google Ads</div>
+        <div class="badge-bl-s">Certificado</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <span class="tag tag-or" style="align-self:flex-start">Quem é Lucas Borges</span>
+      <h2 class="sh">VOCÊ NÃO PRECISA DE<br>MAIS SEGUIDORES.<br><span class="or">PRECISA DE MAIS VENDAS.</span></h2>
+      <p>Sou Lucas Borges, gestor de tráfego e produtor de conteúdo especializado no mercado imobiliário de Brasília. Trabalho com quem quer parar de desperdiçar verba e começar a gerar leads que fecham.</p>
+      <p>Combino <strong>anúncios pagos no Meta & Google</strong>, <strong>produção de vídeos imobiliários profissionais</strong> e <strong>gestão de Instagram (Social Media)</strong> em uma estratégia integrada — porque vender imóvel exige muito mais do que impulsionar post.</p>
+      <ul class="checklist">
+        <li>
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-text"><strong>Atendimento direto e pessoal</strong><span>Você fala comigo, não com um estagiário</span></div>
+        </li>
+        <li>
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-text"><strong>Especialista exclusivo no imobiliário</strong><span>Entendo o ciclo de vendas e o perfil do comprador brasiliense</span></div>
+        </li>
+        <li>
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-text"><strong>Transparência total nos resultados</strong><span>Relatórios semanais com dados reais, sem enrolação</span></div>
+        </li>
+        <li>
+          <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="check-text"><strong>Brasília é o meu mercado</strong><span>Conheço os bairros, o público e as oportunidades do DF</span></div>
+        </li>
+      </ul>
+      <div>
+        <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+agendar+uma+reuni%C3%A3o+gratuita!" class="btn btn-or btn-lg" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Quero agendar uma reunião
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVIÇOS ══════════ -->
+<section class="sec sec-bl" id="servicos">
+  <div class="container">
+    <div class="srv-header">
+      <div>
+        <span class="tag tag-wh" style="margin-bottom:.9rem">O que eu faço</span>
+        <h2 class="sh sh-wh">SERVIÇOS QUE CONSTROEM<br><span class="or">UMA MÁQUINA DE VENDAS</span></h2>
+        <p class="sdesc sdesc-wh">Cada serviço foi desenhado para o mercado imobiliário. Não é marketing genérico — é estratégia com foco em conversão.</p>
+      </div>
+      <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+saber+mais+sobre+os+servi%C3%A7os!" class="btn btn-or btn-lg" target="_blank" style="white-space:nowrap;flex-shrink:0">
+        Agendar reunião →
+      </a>
+    </div>
+
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <span class="srv-tag">Tráfego Pago</span>
+        <div class="srv-name">ANÚNCIOS META & GOOGLE</div>
+        <p class="srv-desc">Campanhas no Instagram, Facebook e Google para atingir compradores com perfil e intenção real — sem desperdiçar verba.</p>
+        <ul class="srv-list">
+          <li>Campanhas no Instagram e Facebook</li>
+          <li>Google Search e Display</li>
+          <li>Remarketing e lookalike avançado</li>
+          <li>Criativos e copywriting incluso</li>
+          <li>A/B testing e otimização diária</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+        <span class="srv-tag">Vídeo Marketing</span>
+        <div class="srv-name">VÍDEOS IMOBILIÁRIOS</div>
+        <p class="srv-desc">Produzo vídeos que geram desejo antes da visita presencial — tours, reels e conteúdos que encurtam o ciclo de venda.</p>
+        <ul class="srv-list">
+          <li>Tour virtual completo do imóvel</li>
+          <li>Reels e stories de alta conversão</li>
+          <li>Edição profissional com narração</li>
+          <li>Formatos para Instagram e YouTube</li>
+          <li>Entrega em até 3 dias úteis</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+        <span class="srv-tag">Social Media</span>
+        <div class="srv-name">GESTÃO DE INSTAGRAM</div>
+        <p class="srv-desc">Gerencio seu Instagram com conteúdo estratégico que gera autoridade e transforma seguidores em leads qualificados.</p>
+        <ul class="srv-list">
+          <li>Feed planejado com identidade visual</li>
+          <li>Reels, stories e carrosséis</li>
+          <li>Copy estratégica para conversão</li>
+          <li>Gestão de comentários e DMs</li>
+          <li>Relatório mensal de desempenho</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+        <span class="srv-tag">Estratégia</span>
+        <div class="srv-name">CAMPANHA DE LANÇAMENTO</div>
+        <p class="srv-desc">Estruturo toda a campanha: pré-aquecimento, ativação e conversão com tráfego, vídeo e conteúdo integrados.</p>
+        <ul class="srv-list">
+          <li>Planejamento de funil completo</li>
+          <li>Calendário editorial e de anúncios</li>
+          <li>Criação de landing pages</li>
+          <li>WhatsApp e automações</li>
+          <li>Acompanhamento em tempo real</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+        <span class="srv-tag">Criativos</span>
+        <div class="srv-name">PEÇAS PARA ANÚNCIOS</div>
+        <p class="srv-desc">Criação de imagens, artes e vídeos curtos otimizados para cada plataforma — do criativo certo ao copy que converte.</p>
+        <ul class="srv-list">
+          <li>Artes para feed e stories</li>
+          <li>Vídeos curtos para Reels e Shorts</li>
+          <li>Banners para Google Display</li>
+          <li>Copy para anúncios e páginas</li>
+          <li>Identidade visual dos materiais</li>
+        </ul>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <span class="srv-tag">Performance</span>
+        <div class="srv-name">RELATÓRIOS & OTIMIZAÇÃO</div>
+        <p class="srv-desc">Acompanhamento semanal com dados claros: custo por lead, alcance, conversões e ROI. Você sabe onde vai cada centavo.</p>
+        <ul class="srv-list">
+          <li>Dashboard exclusivo por cliente</li>
+          <li>Relatório semanal simplificado</li>
+          <li>Reunião mensal de alinhamento</li>
+          <li>Otimização baseada em dados reais</li>
+          <li>Suporte direto por WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PORTFÓLIO ══════════ -->
+<section class="sec sec-wh" id="portfolio">
+  <div class="portfolio-wrap">
+    <div class="portfolio-cols">
+      <div>
+        <div class="video-916">
+          <video controls playsinline>
+            <source src="video.mov" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-tags">
+          <span class="vtag">Vídeo imobiliário</span>
+          <span class="vtag">Tour completo</span>
+          <span class="vtag">Brasília · DF</span>
+        </div>
+      </div>
+      <div class="portfolio-text">
+        <span class="tag tag-or">Portfólio</span>
+        <div class="portfolio-quote">
+          UM VÍDEO QUE VENDE<br>ANTES DA <span class="or">VISITA.</span>
+        </div>
+        <p class="sdesc">Do roteiro à edição final, produzo conteúdo que valoriza o imóvel e converte o interesse digital em visita presencial.</p>
+        <div class="pf-items">
+          <div class="pf-item">
+            <div class="pf-item-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+            <div><div class="pf-item-title">Captação e edição profissional</div><div class="pf-item-desc">Equipamento profissional + edição com trilha e narração</div></div>
+          </div>
+          <div class="pf-item">
+            <div class="pf-item-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/></svg></div>
+            <div><div class="pf-item-title">Formatos para todas as plataformas</div><div class="pf-item-desc">Reels 9:16, Stories, YouTube e Google Display</div></div>
+          </div>
+          <div class="pf-item">
+            <div class="pf-item-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+            <div><div class="pf-item-title">+40% de conversão com vídeo</div><div class="pf-item-desc">Imóveis com vídeo geram muito mais propostas</div></div>
+          </div>
+        </div>
+        <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+um+v%C3%ADdeo+para+o+meu+im%C3%B3vel!" class="btn btn-or btn-lg" target="_blank">
+          Quero resultados assim
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROCESSO ══════════ -->
+<section class="sec sec-bl" id="processo">
+  <div class="container">
+    <span class="tag tag-wh" style="margin-bottom:.9rem">Como funciona</span>
+    <h2 class="sh sh-wh">DA REUNIÃO AO PRIMEIRO<br><span class="or">LEAD EM 7 DIAS</span></h2>
+    <p class="sdesc sdesc-wh">Sem burocracia, sem contrato longo de teste, sem enrolação. Simples e direto.</p>
+    <div class="process-grid">
+      <div class="proc-step">
+        <div class="proc-num">01</div>
+        <div class="proc-dot"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="proc-title">DIAGNÓSTICO GRATUITO</div>
+        <p class="proc-desc">Entendemos seu negócio, seus imóveis, seu público e seus objetivos de venda. Sem compromisso.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">02</div>
+        <div class="proc-dot"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/></svg></div>
+        <div class="proc-title">ESTRATÉGIA SOB MEDIDA</div>
+        <p class="proc-desc">Plano de tráfego, vídeo e conteúdo específico para o seu produto. Não é template — é exclusivo.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">03</div>
+        <div class="proc-dot"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div class="proc-title">PRODUÇÃO & ATIVAÇÃO</div>
+        <p class="proc-desc">Vídeos, artes e anúncios criados e campanhas no ar com configuração técnica para converter.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-num">04</div>
+        <div class="proc-dot"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div class="proc-title">OTIMIZAÇÃO CONTÍNUA</div>
+        <p class="proc-desc">Monitoramento diário, otimização semanal e relatórios mensais. Sempre evoluindo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ RESULTADOS ══════════ -->
+<section class="sec sec-of" id="resultados">
+  <div class="container">
+    <span class="tag tag-or" style="margin-bottom:.9rem">Resultados</span>
+    <h2 class="sh">NÚMEROS QUE PROVAM<br><span class="or">O QUE A ESTRATÉGIA ENTREGA</span></h2>
+    <div class="results-grid">
+      <div class="res-card">
+        <div class="res-num"><span class="hl">-</span>60<span class="hl">%</span></div>
+        <div class="res-title">Custo por lead reduzido</div>
+        <p class="res-desc">Vs campanhas sem gestão profissional especializada</p>
+      </div>
+      <div class="res-card">
+        <div class="res-num">3<span class="hl">×</span></div>
+        <div class="res-title">Mais alcance qualificado</div>
+        <p class="res-desc">Com o mesmo orçamento, atingindo o público certo</p>
+      </div>
+      <div class="res-card">
+        <div class="res-num"><span class="hl">+</span>40<span class="hl">%</span></div>
+        <div class="res-title">Conversão com vídeo</div>
+        <p class="res-desc">Imóveis com vídeo profissional geram muito mais propostas</p>
+      </div>
+      <div class="res-card">
+        <div class="res-num" style="font-size:2.4rem">7 dias</div>
+        <div class="res-title">Para os primeiros leads</div>
+        <p class="res-desc">Da assinatura à primeira campanha no ar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOCIAL MEDIA ══════════ -->
+<section class="social-sec" id="instagram">
+  <div class="social-inner">
+    <div class="social-top">
+      <span class="tag tag-wh" style="margin-bottom:1.2rem">Social Media · Instagram</span>
+      <h2 class="social-h">SEU INSTAGRAM<br>TRABALHANDO<br>POR <span class="or">VOCÊ.</span></h2>
+      <p class="social-desc">Um perfil parado não vende. Gerencio seu Instagram com conteúdo que atrai, converte e posiciona você como referência no mercado imobiliário.</p>
+    </div>
+    <div class="social-grid">
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Planejamento editorial mensal com foco em conversão</div></div>
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Reels e vídeos que mostram os imóveis de forma envolvente</div></div>
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Stories com CTAs que geram mensagens no WhatsApp</div></div>
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Carrosséis educativos que geram autoridade e engajamento</div></div>
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Copy estratégica em cada legenda e chamada para ação</div></div>
+      <div class="social-item"><div class="social-dot"></div><div class="social-text">Identidade visual profissional e consistente no feed</div></div>
+    </div>
+    <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%2C+quero+um+Instagram+que+vende!" class="btn btn-wh btn-lg" target="_blank">
+      Quero um Instagram que vende
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ PARA QUEM ══════════ -->
+<section class="sec sec-wh" id="para-quem">
+  <div class="container">
+    <span class="tag tag-or" style="margin-bottom:.9rem">Para quem é</span>
+    <h2 class="sh">FEITO PARA QUEM VIVE<br><span class="or">DO MERCADO IMOBILIÁRIO</span></h2>
+    <p class="sdesc">Se você vende imóvel, eu sei exatamente como te ajudar a vender mais.</p>
+    <div class="aud-grid">
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="aud-name">CORRETORES</div>
+        <p class="aud-desc">Autonomia total para gerar seus próprios leads sem depender de portais caros ou indicações esporádicas. Você como marca no digital.</p>
+        <div class="aud-tags"><span class="aud-tag">Residencial</span><span class="aud-tag">Comercial</span><span class="aud-tag">Alto Padrão</span></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="aud-name">IMOBILIÁRIAS</div>
+        <p class="aud-desc">Estrutura completa de marketing digital para captar e converter clientes sem depender de portais imobiliários caros com resultados cada vez menores.</p>
+        <div class="aud-tags"><span class="aud-tag">Lançamentos</span><span class="aud-tag">Locação</span><span class="aud-tag">Venda direta</span></div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="aud-name">CONSTRUTORAS</div>
+        <p class="aud-desc">Campanha completa de lançamento para vender da planta ao pronto — de residenciais de alto padrão a galpões e edifícios comerciais.</p>
+        <div class="aud-tags"><span class="aud-tag">Galpões</span><span class="aud-tag">Prédios</span><span class="aud-tag">Alto Padrão</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPOIMENTOS ══════════ -->
+<section class="sec sec-of" id="depoimentos">
+  <div class="container">
+    <span class="tag tag-or" style="margin-bottom:.9rem">Depoimentos</span>
+    <h2 class="sh">O QUE DIZEM<br><span class="or">QUEM JÁ TRABALHOU COMIGO</span></h2>
+    <p class="sdesc">Resultados reais de clientes reais do mercado imobiliário de Brasília.</p>
+    <div class="dep-grid">
+      <div class="dep-wrap">
+        <!-- ✏️ Substitua: <video controls playsinline><source src="dep1.mp4" type="video/mp4"></video> -->
+        <div class="dep-ph">
+          <div class="dep-play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          <p class="dep-ph-lbl">Vídeo de depoimento 1<br>Proporção 9:16</p>
+        </div>
+        <div class="dep-footer"><div class="dep-name">MARCOS CARVALHO</div><div class="dep-role">Corretor · Brasília, DF</div></div>
+      </div>
+      <div class="dep-wrap">
+        <div class="dep-ph">
+          <div class="dep-play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          <p class="dep-ph-lbl">Vídeo de depoimento 2<br>Proporção 9:16</p>
+        </div>
+        <div class="dep-footer"><div class="dep-name">RENATA LIMA</div><div class="dep-role">Gerente Comercial · Imobiliária DF</div></div>
+      </div>
+      <div class="dep-wrap">
+        <div class="dep-ph">
+          <div class="dep-play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+          <p class="dep-ph-lbl">Vídeo de depoimento 3<br>Proporção 9:16</p>
+        </div>
+        <div class="dep-footer"><div class="dep-name">FELIPE SOUZA</div><div class="dep-role">Diretor · Construtora Brasília</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section class="cta-final" id="contato">
+  <div class="cta-inner">
+    <div class="cta-tag">Vamos começar agora</div>
+    <h2 class="cta-h">CHEGA DE VERBA<br>INDO PARA O <span class="dk">RALO.</span></h2>
+    <p class="cta-p">Agende uma reunião gratuita de 30 minutos. Analiso sua situação atual e te mostro exatamente o que fazer para gerar leads de verdade — sem compromisso, sem enrolação.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5561981684448?text=Ol%C3%A1+Lucas%21+Quero+agendar+uma+reuni%C3%A3o+gratuita+para+falar+sobre+meu+marketing+imobili%C3%A1rio." class="btn btn-wa btn-lg" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a4.1 4.1 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp agora
+      </a>
+      <a href="mailto:luc4sborges.contato@gmail.com" class="btn btn-bl btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Enviar e-mail
+      </a>
+    </div>
+    <p class="cta-note">(61) 98168-4448 · luc4sborges.contato@gmail.com · Brasília, DF</p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">LUCAS<b>.</b>BORGES</div>
+      <div class="footer-brand-sub">Marketing Imobiliário · Brasília</div>
+    </div>
+    <div class="footer-sep"></div>
+    <div class="footer-info">
+      <a href="https://wa.me/5561981684448">(61) 98168-4448</a><br>
+      <a href="mailto:luc4sborges.contato@gmail.com">luc4sborges.contato@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+</script>
+</body>
+</html>
